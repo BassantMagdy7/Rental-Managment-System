@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    template for website page-->
+    <template id="available_apartments_page" name="Available Apartments">
+        <t t-call="website.layout">
+            <div class="container my-5">
+                <h2 class="text-center text-primary mb-5">Available Apartments</h2>
+
+                <t t-if="apartments">
+                    <div class="row justify-content-center">
+                        <t t-foreach="apartments" t-as="apt">
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-dark fw-bold">
+                                            <i class="fa fa-building me-1 text-secondary"/>
+                                            <t t-esc="apt.name"/>
+                                        </h5>
+                                        <p class="mb-1">
+                                            <i class="fa fa-tag me-1 text-muted"/>
+                                            <strong>Type:</strong> <t t-esc="apt.type_id.name"/>
+                                        </p>
+                                        <p class="mb-2">
+                                            <i class="fa fa-dollar-sign me-1 text-muted"/>
+                                            <strong>Rent:</strong>
+                                            <t t-esc="apt.rent_amount"/> / <t t-esc="apt.rent_per"/>
+                                        </p>
+                                        <a href="/contactus" class="btn btn-outline-primary btn-sm mt-2">
+                                            <i class="fa fa-envelope me-1"/> Contact Us
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-info text-center" role="alert">
+                        No apartments available at the moment. Please check back later.
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

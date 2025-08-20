@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_apartment_apartment,access_apartment_apartment,model_apartment_apartment,,1,1,1,1
+access_apartment_type,access_apartment_type,model_apartment_type,,1,1,1,1
+access_apartment_invoice_wizard,access_apartment_invoice_wizard,model_apartment_invoice_wizard,,1,1,1,1
+access_apartment_rental_user,access_apartment_rental_user,model_apartment_rental,,1,1,1,1
+access_apartment_report_excel_wizard,access_apartment_report_excel_wizard,model_apartment_report_excel_wizard,base.group_user,1,1,1,1

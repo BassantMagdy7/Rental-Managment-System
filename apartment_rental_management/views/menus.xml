@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="website_menu_apartments" model="website.menu">
+            <field name="name">Available Apartments</field>
+            <field name="url">/new-1</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="website_id" ref="website.default_website"/>
+            <field name="sequence" type="int">15</field>
+        </record>
+
+        <record id="action_apartment" model="ir.actions.act_window">
+            <field name="name">Apartments</field>
+            <field name="res_model">apartment.apartment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_apartment_type" model="ir.actions.act_window">
+            <field name="name">Apartments_type</field>
+            <field name="res_model">apartment.type</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_apartment_rentals" model="ir.actions.act_window">
+            <field name="name">Rental Logs</field>
+            <field name="res_model">apartment.rental</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_apartment_dashboard" model="ir.actions.client">
+            <field name="name">Apartment Dashboard</field>
+            <field name="tag">apartment_dashboard_action</field>
+        </record>
+
+        <!-- Main Menu -->
+        <menuitem
+            id="menu_apartment_app"
+            name="Apartments"
+            action="action_apartment"
+            sequence="0"
+            web_icon="apartment_rental_management,static/description/icon.png"
+        />
+
+        <!-- Dashboard Menu -->
+        <menuitem id="menu_apartment_dashboard_root"
+            name="Dashboard"
+            parent="menu_apartment_app"
+            action="action_apartment_dashboard"
+            sequence="5"/>
+
+        <!-- Configuration Menu -->
+        <menuitem
+            id="menu_apartment_config"
+            name="Configuration"
+            parent="menu_apartment_app"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_apartment_main"
+            name="Apartments"
+            parent="menu_apartment_app"
+            action="action_apartment"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_apartment_type_main"
+            name="Apartment types"
+            parent="menu_apartment_app"
+            action="action_apartment_type"
+            sequence="22"
+        />
+
+        <menuitem
+            id="menu_apartment_rental_root"
+            name="Rental Logs"
+            parent="menu_apartment_app"
+            action="action_apartment_rentals"
+            sequence="25"
+        />
+    </data>
+</odoo>

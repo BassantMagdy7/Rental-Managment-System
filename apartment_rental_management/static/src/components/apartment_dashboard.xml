@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="apartment_rental_management.ApartmentDashboard" owl="1">
+        <div class="o_control_panel text-center mb-4">
+            <h2 class="fw-bold text-primary">🏢 Apartment Dashboard</h2>
+            <p class="text-muted">Overview of apartments, rentals, and payments</p>
+        </div>
+
+        <div class="o_content container">
+            <div class="row g-4">
+
+                <!-- total Apartments -->
+                <div class="col-12 col-md-4">
+                    <div class="card text-white bg-gradient-primary shadow-lg rounded-4 p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fa fa-building fa-3x"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Total Apartments</h5>
+                                <h2 class="display-5 mb-0"><t t-esc="state.totalApartments"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- rented Apartments -->
+                <div class="col-12 col-md-4">
+                    <div class="card text-white bg-gradient-success shadow-lg rounded-4 p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fa fa-key fa-3x"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Rented Apartments</h5>
+                                <h2 class="display-5 mb-0"><t t-esc="state.rentedApartments"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- total Paid -->
+                <div class="col-12 col-md-4">
+                    <div class="card text-white bg-gradient-info shadow-lg rounded-4 p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fa fa-dollar-sign fa-3x"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Total Paid</h5>
+                                <h2 class="display-5 mb-0"><t t-esc="formatCurrency(state.totalPaid)"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

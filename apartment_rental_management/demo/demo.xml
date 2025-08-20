@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ===== Apartment Types ===== -->
+    <record id="apartment_type_studio" model="apartment.type">
+        <field name="name">Studio</field>
+        <field name="description">A small self-contained apartment with combined living and sleeping area.</field>
+    </record>
+
+    <record id="apartment_type_1br" model="apartment.type">
+        <field name="name">1 Bedroom</field>
+        <field name="description">One-bedroom apartment with separate kitchen and living area.</field>
+    </record>
+
+    <record id="apartment_type_luxury" model="apartment.type">
+        <field name="name">Luxury Suite</field>
+        <field name="description">A premium apartment with high-end finishes and amenities.</field>
+    </record>
+
+    <!-- ===== Apartments ===== -->
+    <record id="apartment_demo_1" model="apartment.apartment">
+        <field name="name">Cozy Studio - Downtown</field>
+        <field name="type_id" ref="apartment_type_studio"/>
+        <field name="rent_amount">750</field>
+        <field name="rent_per">month</field>
+        <field name="is_rented">False</field>
+    </record>
+
+    <record id="apartment_demo_2" model="apartment.apartment">
+        <field name="name">1 Bedroom Near Park</field>
+        <field name="type_id" ref="apartment_type_1br"/>
+        <field name="rent_amount">1200</field>
+        <field name="rent_per">month</field>
+        <field name="is_rented">True</field>
+        <field name="current_rental_start">2025-08-01</field>
+        <field name="current_rental_end">2025-12-31</field>
+    </record>
+
+    <record id="apartment_demo_3" model="apartment.apartment">
+        <field name="name">Luxury Penthouse</field>
+        <field name="type_id" ref="apartment_type_luxury"/>
+        <field name="rent_amount">3000</field>
+        <field name="rent_per">month</field>
+        <field name="is_rented">False</field>
+    </record>
+</odoo>

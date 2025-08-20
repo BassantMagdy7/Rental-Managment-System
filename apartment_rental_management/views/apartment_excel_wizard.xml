@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_apartment_excel_wizard_form" model="ir.ui.view">
+        <field name="name">apartment.report.excel.wizard.form</field>
+        <field name="model">apartment.report.excel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Apartment Excel Report">
+                <p>Click the button below to generate and download the Excel report for all apartments.</p>
+
+                <group invisible="not file_data">
+                    <field name="file_data" filename="file_name" readonly="1"/>
+                </group>
+
+                <field name="file_name" invisible="1"/>
+
+                <footer>
+              <!--     button to open popup excel-->
+                    <button name="generate_excel_report"
+                            string="Generate Excel Report"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Close"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

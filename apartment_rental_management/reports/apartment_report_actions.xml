@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- pdf report action  -->
+    <record id="action_apartment_pdf_report" model="ir.actions.report">
+        <field name="name">Apartment Summary PDF</field>
+        <field name="model">apartment.apartment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">apartment_rental_management.report_apartment_summary</field>
+        <field name="report_file">apartment_rental_management.report_apartment_summary</field>
+        <field name="print_report_name">'Apartment_Summary_%s' % (object.name or 'Report')</field>
+        <field name="binding_model_id" ref="model_apartment_apartment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- excel report action -->
+    <record id="action_apartment_excel_export" model="ir.actions.act_window">
+        <field name="name">Export Apartment Excel</field>
+        <field name="res_model">apartment.report.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_apartment_apartment"/>
+        <field name="binding_type">action</field>
+    </record>
+      <!--     pdf template-->
+   <template id="report_apartment_summary">
+    <t t-call="web.external_layout">
+        <main class="o_report">
+            <t t-foreach="docs" t-as="object">
+                <div class="page" style="font-family: Arial, sans-serif; font-size: 13px; padding: 40px;">
+
+                    <!-- Header -->
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: #2F4F4F; border-bottom: 2px solid #2F4F4F; display: inline-block; padding-bottom: 5px;">
+                            🏢 Apartment Summary Report
+                        </h2>
+                    </div>
+
+                    <!-- Apartment Information Section -->
+                    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+                        <h4 style="margin-bottom: 15px; color: #003366;">Apartment Details</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: #f2f2f2;">
+                                <td style="width: 30%; padding: 8px;"><strong>Apartment Name:</strong></td>
+                                <td style="width: 70%; padding: 8px;"><span t-field="object.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px;"><strong>Number:</strong></td>
+                                <td style="padding: 8px;"><span t-field="object.number"/></td>
+                            </tr>
+                            <tr style="background-color: #f2f2f2;">
+                                <td style="padding: 8px;"><strong>Type:</strong></td>
+                                <td style="padding: 8px;"><span t-field="object.type_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px;"><strong>Rent Amount:</strong></td>
+                                <td style="padding: 8px;">
+                                    <span t-field="object.rent_amount"/> /
+                                    <span t-field="object.rent_per"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #f2f2f2;">
+                                <td style="padding: 8px;"><strong>Currently Rented:</strong></td>
+                                <td style="padding: 8px;">
+                                    <span t-if="object.is_rented" style="color: green; font-weight: bold;">Yes</span>
+                                    <span t-if="not object.is_rented" style="color: gray;">No</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Rental Information Section -->
+                    <t t-if="object.is_rented">
+                        <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px;">
+                            <h4 style="margin-bottom: 15px; color: #003366;">Current Rental Info</h4>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Start Date:</strong></td>
+                                    <td style="padding: 8px;"><span t-field="object.current_rental_start"/></td>
+                                </tr>
+                                <tr style="background-color: #f2f2f2;">
+                                    <td style="padding: 8px;"><strong>End Date:</strong></td>
+                                    <td style="padding: 8px;"><span t-field="object.current_rental_end"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+
+                    <!-- Footer -->
+                    <div style="text-align: right; margin-top: 40px;">
+                        <small style="color: #888;">Generated on:
+                            <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M:%S')"/>
+                        </small>
+                    </div>
+                </div>
+            </t>
+        </main>
+    </t>
+</template>
+</odoo>

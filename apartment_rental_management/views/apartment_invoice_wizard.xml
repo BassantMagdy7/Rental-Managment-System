@@ -1,0 +1,30 @@
+<odoo>
+    <record id="view_apartment_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">apartment.invoice.wizard.form</field>
+        <field name="model">apartment.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Invoice">
+                <group>
+                <!--     popup appear when click on create invoice button -->
+                    <field name="apartment_id" readonly="1"/>
+                    <field name="partner_id" options="{'no_create': False, 'no_create_edit': False}"/>
+                    <field name="duration"/>
+                    <field name="duration_unit"/>
+                    <field name="payment_type" invisible="duration_unit != 'year'"/>
+                    <field name="start_date"/>
+                <field name="end_date" readonly="1"/>
+                </group>
+                <footer>
+                 <!--       create invoice button -->
+                    <button string="Create Invoice"
+                            type="object"
+                            name="action_confirm_invoice"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
